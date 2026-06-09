@@ -12,13 +12,93 @@ import {
 } from 'recharts';
 import { formatNumber } from '../utils/calculations';
 
-function CashFlowChart({ data }) {
+function CashFlowChart({ data, comparisonData = null, isComparison = false, isDisabled = false }) {
   const formatCurrency = (value) => {
     return `$${formatNumber(value)}`;
   };
 
+  if (isComparison && comparisonData) {
+    // Merge both datasets by month for side-by-side comparison
+    const mergedData = data.map((item, index) => ({
+      month: item.month,
+      scenarioA: item.cashFlow,
+      scenarioB: comparisonData[index]?.cashFlow || 0
+    }));
+
+    return (
+      <div className={`comparison-chart-container ${isDisabled ? 'disabled' : ''}`}>
+        <h2>Cumulative Cash Flow Comparison</h2>
+        <div className="comparison-legend">
+          <div className="legend-item">
+            <div className="legend-color scenario-a"></div>
+            <span>Scenario A</span>
+          </div>
+          <div className="legend-item">
+            <div className="legend-color scenario-b"></div>
+            <span>Scenario B</span>
+          </div>
+        </div>
+        <ResponsiveContainer width="100%" height={400}>
+          <LineChart data={mergedData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+            <XAxis 
+              dataKey="month" 
+              label={{ value: 'Months', position: 'insideBottomRight', offset: -5 }}
+            />
+            <YAxis 
+              label={{ value: 'Cumulative Cash Flow ($)', angle: -90, position: 'insideLeft' }}
+              tickFormatter={formatCurrency}
+            />
+            <Tooltip 
+              formatter={(value) => formatCurrency(value)}
+              labelFormatter={(label) => `Month ${label}`}
+              contentStyle={{
+                backgroundColor: '#1a1a2e',
+                border: '1px solid #39f',
+                borderRadius: '4px',
+                color: '#ffffff'
+              }}
+            />
+            <Legend />
+            
+            {/* Break-even reference line at $0 */}
+            <ReferenceLine 
+              y={0} 
+              stroke="#999999" 
+              strokeDasharray="5 5"
+              label={{ value: 'Break-even', position: 'insideTopRight', offset: -10, fill: '#666' }}
+            />
+            
+            {/* Scenario A line */}
+            <Line 
+              type="monotone" 
+              dataKey="scenarioA" 
+              stroke="#39f" 
+              dot={false}
+              strokeWidth={2}
+              name="Scenario A"
+              isAnimationActive={true}
+            />
+            
+            {/* Scenario B line */}
+            <Line 
+              type="monotone" 
+              dataKey="scenarioB" 
+              stroke="#f59e0b" 
+              dot={false}
+              strokeWidth={2}
+              name="Scenario B"
+              isAnimationActive={true}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    );
+  }
+
+  // Single mode (original)
   return (
-    <div className="chart-container">
+    <div className={`chart-container ${isDisabled ? 'disabled' : ''}`}>
       <h2>Cumulative Cash Flow Analysis</h2>
       <ResponsiveContainer width="100%" height={400}>
         <LineChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>

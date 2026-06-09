@@ -86,3 +86,37 @@ export function formatNumber(num, decimals = 0) {
     maximumFractionDigits: decimals
   });
 }
+
+/**
+ * Generate monthly breakdown data for table
+ * @param {number} monthlyRevenue - Monthly revenue
+ * @param {number} monthlyCosts - Monthly costs
+ * @param {number} period - Calculation period in months
+ * @param {number} initialInvestment - Initial investment amount
+ * @returns {Array} Array of monthly breakdown objects with break-even info
+ */
+export function generateMonthlyBreakdown(monthlyRevenue, monthlyCosts, period, initialInvestment) {
+  const monthlyNetProfit = calculateMonthlyNetProfit(monthlyRevenue, monthlyCosts);
+  let breakEvenMonth = null;
+
+  const data = [];
+  for (let month = 1; month <= period; month++) {
+    const cumulativeCashFlow = calculateCumulativeCashFlow(monthlyNetProfit, month, initialInvestment);
+    
+    // Identify break-even month (first month where cumulative cash flow becomes non-negative)
+    if (breakEvenMonth === null && cumulativeCashFlow >= 0) {
+      breakEvenMonth = month;
+    }
+
+    data.push({
+      month,
+      revenue: monthlyRevenue,
+      costs: monthlyCosts,
+      netProfit: monthlyNetProfit,
+      cumulativeCashFlow,
+      isBreakEven: breakEvenMonth === month
+    });
+  }
+
+  return data;
+}

@@ -1,11 +1,11 @@
 import React from 'react';
 import { formatNumber } from '../utils/calculations';
 
-function Results({ roi, paybackPeriod, totalNetProfit }) {
+function Results({ roi, paybackPeriod, totalNetProfit, isDisabled = false }) {
   const isPositive = totalNetProfit >= 0;
 
   return (
-    <div className="results-card">
+    <div className={`results-card ${isDisabled ? 'disabled' : ''}`}>
       <h2>ROI Results</h2>
       
       <div className={`metric ${isPositive ? 'positive' : 'negative'}`}>

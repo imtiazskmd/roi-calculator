@@ -135,6 +135,55 @@ body {
   background: white;
 }
 
+/* Input Error State */
+.form-group input.input-error,
+.form-group select.input-error {
+  border-color: var(--danger);
+  background: #fff5f5;
+}
+
+.form-group input.input-error:focus,
+.form-group select.input-error:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Error Message */
+.error-message {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* Disabled Results Section */
+.results-card.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.results-card.disabled h2::after {
+  content: ' (Complete form to see results)';
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.chart-container.disabled,
+.comparison-chart-container.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.chart-container.disabled h2::after,
+.comparison-chart-container.disabled h2::after {
+  content: ' (Complete form to see chart)';
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
 /* Results Metrics */
 .metric {
   margin-bottom: 20px;
@@ -186,6 +235,258 @@ body {
   font-weight: 600;
 }
 
+/* Mode Toggle Button */
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+
+.mode-button {
+  padding: 10px 24px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-family);
+}
+
+.mode-button:hover {
+  background: rgba(51, 153, 255, 0.1);
+}
+
+.mode-button.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Comparison Mode Layout */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.scenario-section {
+  background: var(--card-background);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.scenario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+.scenario-header h3 {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.scenario-label {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scenario-label.scenario-a {
+  background: rgba(51, 153, 255, 0.2);
+  color: var(--primary);
+}
+
+.scenario-label.scenario-b {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.comparison-chart-container {
+  background: var(--card-background);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  grid-column: 1 / -1;
+}
+
+.comparison-chart-container h2 {
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Comparison Legend */
+.comparison-legend {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-color.scenario-a {
+  background: var(--primary);
+}
+
+.legend-color.scenario-b {
+  background: #f59e0b;
+}
+
+/* Monthly Breakdown Table */
+.breakdown-container {
+  background: var(--card-background);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  margin-top: 20px;
+}
+
+.breakdown-container.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.toggle-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: var(--font-family);
+  width: 100%;
+  text-align: left;
+}
+
+.toggle-button:hover:not(:disabled) {
+  background: #2880ff;
+}
+
+.toggle-button:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+.table-wrapper {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+/* Table Styling */
+.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.breakdown-table thead {
+  background: var(--primary);
+  color: white;
+}
+
+.breakdown-table th {
+  padding: 12px;
+  text-align: right;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.breakdown-table th:first-child {
+  text-align: left;
+}
+
+.breakdown-table td {
+  padding: 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.breakdown-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.month-cell {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Striped Rows */
+.breakdown-table tbody tr.even-row {
+  background: #fafafa;
+}
+
+.breakdown-table tbody tr.odd-row {
+  background: white;
+}
+
+/* Break-even Highlight */
+.breakdown-table tbody tr.break-even-row {
+  background: #ffd966;
+  font-weight: 600;
+}
+
+.breakdown-table tbody tr.break-even-row td {
+  color: #000;
+}
+
+/* Positive and Negative Values */
+.positive-value {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.negative-value {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Break-even Note */
+.break-even-note {
+  margin-top: 15px;
+  padding: 12px;
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #92400e;
+  line-height: 1.5;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .app-container {
@@ -209,5 +510,33 @@ body {
 
   .chart-container {
     grid-column: 1;
+  }
+
+  .mode-toggle {
+    flex-wrap: wrap;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .scenario-section {
+    padding: 20px;
+  }
+
+  .scenario-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .comparison-chart-container {
+    padding: 20px;
+  }
+
+  .comparison-legend {
+    flex-direction: column;
+    gap: 10px;
   }
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { validateFormValues } from '../utils/validation';
 
 function InputForm({ values, onChange }) {
   const handleChange = (e) => {
@@ -8,6 +9,9 @@ function InputForm({ values, onChange }) {
       [name]: name === 'period' ? parseInt(value) : parseFloat(value) || 0
     });
   };
+
+  // Get validation errors for this form
+  const errors = validateFormValues(values);
 
   return (
     <div className="form-card">
@@ -23,7 +27,11 @@ function InputForm({ values, onChange }) {
           onChange={handleChange}
           min="0"
           step="1000"
+          className={errors.initialInvestment ? 'input-error' : ''}
         />
+        {errors.initialInvestment && (
+          <span className="error-message">{errors.initialInvestment}</span>
+        )}
       </div>
 
       <div className="form-group">
@@ -36,7 +44,11 @@ function InputForm({ values, onChange }) {
           onChange={handleChange}
           min="0"
           step="500"
+          className={errors.monthlyRevenue ? 'input-error' : ''}
         />
+        {errors.monthlyRevenue && (
+          <span className="error-message">{errors.monthlyRevenue}</span>
+        )}
       </div>
 
       <div className="form-group">
@@ -49,7 +61,11 @@ function InputForm({ values, onChange }) {
           onChange={handleChange}
           min="0"
           step="500"
+          className={errors.monthlyCosts ? 'input-error' : ''}
         />
+        {errors.monthlyCosts && (
+          <span className="error-message">{errors.monthlyCosts}</span>
+        )}
       </div>
 
       <div className="form-group">
@@ -59,11 +75,15 @@ function InputForm({ values, onChange }) {
           name="period"
           value={values.period}
           onChange={handleChange}
+          className={errors.period ? 'input-error' : ''}
         >
           <option value={12}>12 months</option>
           <option value={24}>24 months</option>
           <option value={36}>36 months</option>
         </select>
+        {errors.period && (
+          <span className="error-message">{errors.period}</span>
+        )}
       </div>
     </div>
   );
