@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   LineChart,
   Line,
@@ -15,6 +15,20 @@ import { formatNumber } from '../utils/calculations';
 function CashFlowChart({ data, comparisonData = null, isComparison = false, isDisabled = false }) {
   const formatCurrency = (value) => {
     return `$${formatNumber(value)}`;
+  };
+
+  // Detect dark theme
+  const isDarkTheme = useMemo(() => {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }, []);
+
+  // Chart colors based on theme
+  const chartColors = {
+    gridStroke: isDarkTheme ? '#404060' : '#e0e0e0',
+    axisStroke: isDarkTheme ? '#a0a0c0' : '#666',
+    textColor: isDarkTheme ? '#e0e0e0' : '#1a1a2e',
+    tooltipBg: isDarkTheme ? '#252545' : '#1a1a2e',
+    tooltipBorder: '#39f',
   };
 
   if (isComparison && comparisonData) {
@@ -40,21 +54,23 @@ function CashFlowChart({ data, comparisonData = null, isComparison = false, isDi
         </div>
         <ResponsiveContainer width="100%" height={400}>
           <LineChart data={mergedData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+            <CartesianGrid strokeDasharray="3 3" stroke={chartColors.gridStroke} />
             <XAxis 
               dataKey="month" 
-              label={{ value: 'Months', position: 'insideBottomRight', offset: -5 }}
+              stroke={chartColors.axisStroke}
+              label={{ value: 'Months', position: 'insideBottomRight', offset: -5, fill: chartColors.textColor }}
             />
             <YAxis 
-              label={{ value: 'Cumulative Cash Flow ($)', angle: -90, position: 'insideLeft' }}
+              stroke={chartColors.axisStroke}
+              label={{ value: 'Cumulative Cash Flow ($)', angle: -90, position: 'insideLeft', fill: chartColors.textColor }}
               tickFormatter={formatCurrency}
             />
             <Tooltip 
               formatter={(value) => formatCurrency(value)}
               labelFormatter={(label) => `Month ${label}`}
               contentStyle={{
-                backgroundColor: '#1a1a2e',
-                border: '1px solid #39f',
+                backgroundColor: chartColors.tooltipBg,
+                border: `1px solid ${chartColors.tooltipBorder}`,
                 borderRadius: '4px',
                 color: '#ffffff'
               }}
@@ -102,21 +118,23 @@ function CashFlowChart({ data, comparisonData = null, isComparison = false, isDi
       <h2>Cumulative Cash Flow Analysis</h2>
       <ResponsiveContainer width="100%" height={400}>
         <LineChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={chartColors.gridStroke} />
           <XAxis 
             dataKey="month" 
-            label={{ value: 'Months', position: 'insideBottomRight', offset: -5 }}
+            stroke={chartColors.axisStroke}
+            label={{ value: 'Months', position: 'insideBottomRight', offset: -5, fill: chartColors.textColor }}
           />
           <YAxis 
-            label={{ value: 'Cumulative Cash Flow ($)', angle: -90, position: 'insideLeft' }}
+            stroke={chartColors.axisStroke}
+            label={{ value: 'Cumulative Cash Flow ($)', angle: -90, position: 'insideLeft', fill: chartColors.textColor }}
             tickFormatter={formatCurrency}
           />
           <Tooltip 
             formatter={(value) => formatCurrency(value)}
             labelFormatter={(label) => `Month ${label}`}
             contentStyle={{
-              backgroundColor: '#1a1a2e',
-              border: '1px solid #39f',
+              backgroundColor: chartColors.tooltipBg,
+              border: `1px solid ${chartColors.tooltipBorder}`,
               borderRadius: '4px',
               color: '#ffffff'
             }}
